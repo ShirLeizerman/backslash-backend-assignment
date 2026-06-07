@@ -1,0 +1,48 @@
+{
+  "nodes": [
+    {
+      "name": "public-api",
+      "kind": "service",
+      "publicExposed": true
+    },
+    {
+      "name": "internal-api",
+      "kind": "service",
+      "publicExposed": false
+    },
+    {
+      "name": "auth",
+      "kind": "service",
+      "publicExposed": false,
+      "vulnerabilities": [
+        {
+          "severity": "medium",
+          "message": "SQL injection risk"
+        }
+      ]
+    },
+    {
+      "name": "isolated-service",
+      "kind": "service",
+      "publicExposed": false
+    },
+    {
+      "name": "prod-db",
+      "kind": "rds"
+    }
+  ],
+  "edges": [
+    {
+      "from": "public-api",
+      "to": "internal-api"
+    },
+    {
+      "from": "internal-api",
+      "to": ["auth", "isolated-service"]
+    },
+    {
+      "from": "auth",
+      "to": "prod-db"
+    }
+  ]
+}
