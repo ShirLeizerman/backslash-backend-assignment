@@ -8,7 +8,6 @@ export class PublicExposedFilter implements GraphFilter {
     const visited = new Set<string>();
     const queue: string[] = [];
 
-    // 1. מציאת כל ה-Scurces שהם publicExposed
     graph.nodes.forEach(node => {
       if (node.publicExposed) {
         queue.push(node.id);
@@ -16,7 +15,6 @@ export class PublicExposedFilter implements GraphFilter {
       }
     });
 
-    // 2. סריקת BFS קדימה (Downstream)
     while (queue.length > 0) {
       const current = queue.shift()!;
       const neighbors = this.repo.getNeighbors(current);
@@ -29,7 +27,6 @@ export class PublicExposedFilter implements GraphFilter {
       }
     }
 
-    // 3. החזרת תת-הגרף שמכיל רק את הצמתים והקשתות שביקרנו בהם
     return this.reconstructGraph(graph, visited);
   }
 

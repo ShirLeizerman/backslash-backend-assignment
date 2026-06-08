@@ -1,16 +1,16 @@
 export interface Node {
   id: string;
   name: string;
-  type: string; // למשל 'microservice', 'rds', 'sql'
+  type: string;
   publicExposed?: boolean;
   hasVulnerability?: boolean;
-  [key: string]: any; // גמישות לשדות נוספים מה-JSON
+  [key: string]: any;
 }
 
 export interface Edge {
   id: string;
-  source: string; // מזהה צומת מקור
-  target: string; // מזהה צומת יעד
+  source: string;
+  target: string;
 }
 
 export interface Graph {
@@ -18,7 +18,6 @@ export interface Graph {
   edges: Edge[];
 }
 
-// ממשק גנרי לפילטרים - לפי עקרון ה-Open/Closed
 export interface GraphFilter {
   apply(graph: Graph): Graph;
 }

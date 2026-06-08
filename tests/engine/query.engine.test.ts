@@ -22,7 +22,6 @@ describe('QueryEngine', () => {
       .addFilter(new SinkFilter(repo))
       .execute(fullGraph);
 
-    // public downstream intersect upstream-of-sink path
     expect(nodeIds(result)).toEqual(['auth', 'internal-api', 'prod-db', 'public-api']);
     expect(edgePairs(result)).toEqual([
       'auth->prod-db',

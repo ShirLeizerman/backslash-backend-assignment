@@ -24,7 +24,6 @@ interface RawGraph {
 
 export class GraphRepository {
   private graph!: Graph;
-  // מפות לייעול החיפושים והסריקות
   private nodeMap = new Map<string, Node>();
   private adjacencyList = new Map<string, string[]>(); // source -> targets
   private reverseAdjacencyList = new Map<string, string[]>(); // target -> sources
@@ -59,15 +58,12 @@ export class GraphRepository {
     this.adjacencyList.clear();
     this.reverseAdjacencyList.clear();
 
-    // בניית האינדקסים בזיכרון ב-O(N) חד פעמי ב-Startup
     this.graph.nodes.forEach((node) => this.nodeMap.set(node.id, node));
 
     this.graph.edges.forEach((edge) => {
-      // גרף קדימה
       if (!this.adjacencyList.has(edge.source)) this.adjacencyList.set(edge.source, []);
       this.adjacencyList.get(edge.source)!.push(edge.target);
 
-      // גרף הפוך (עבור Sink)
       if (!this.reverseAdjacencyList.has(edge.target)) this.reverseAdjacencyList.set(edge.target, []);
       this.reverseAdjacencyList.get(edge.target)!.push(edge.source);
     });

@@ -283,7 +283,3 @@ The architecture supports several improvements without structural changes:
 - **Response projection** — add a view layer to trim node payloads without touching filter logic.
 
 ---
-
-## License
-
-ISC

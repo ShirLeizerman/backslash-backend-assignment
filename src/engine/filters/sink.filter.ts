@@ -8,7 +8,6 @@ export class SinkFilter implements GraphFilter {
     const visited = new Set<string>();
     const queue: string[] = [];
 
-    // 1. זיהוי ה-Sinks (בסיסי נתונים)
     graph.nodes.forEach(node => {
       const type = node.type?.toLowerCase() || '';
       const name = node.name?.toLowerCase() || '';
@@ -19,7 +18,6 @@ export class SinkFilter implements GraphFilter {
       }
     });
 
-    // 2. סריקת BFS הפוכה (Upstream) - עולים למעלה בצינורות
     while (queue.length > 0) {
       const current = queue.shift()!;
       const incoming = this.repo.getIncomingNeighbors(current);
@@ -32,7 +30,6 @@ export class SinkFilter implements GraphFilter {
       }
     }
 
-    // 3. בניית הגרף המסונן
     return {
       nodes: graph.nodes.filter(n => visited.has(n.id)),
       edges: graph.edges.filter(e => visited.has(e.source) && visited.has(e.target))

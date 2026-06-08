@@ -13,7 +13,6 @@ export class GraphController {
       const { publicExposed, endInSink, vulnerable } = req.query;
       const engine = new QueryEngine();
 
-      // הוספה דינמית של פילטרים בהתאם ל-Query Parameters מה-Client
       if (publicExposed === 'true') {
         engine.addFilter(new PublicExposedFilter(this.repo));
       }
@@ -24,7 +23,6 @@ export class GraphController {
         engine.addFilter(new VulnerabilityFilter());
       }
 
-      // הרצת המנוע על המידע הגולמי מהמאגר
       const resultGraph = engine.execute(this.repo.getRawGraph());
 
       res.json(resultGraph);
